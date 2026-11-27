@@ -1,8 +1,8 @@
 import React from 'react';
-import { MapPin, Phone } from 'lucide-react';
+import { MapPin, Phone, Lock } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
-export default function Footer() {
+export default function Footer({ onOpenAdmin }) {
   const { t, lang } = useLanguage();
 
   const quickLinks = [
@@ -54,6 +54,15 @@ export default function Footer() {
                   </a>
                 </li>
               ))}
+              <li>
+                <button
+                  onClick={onOpenAdmin}
+                  className="text-[#FF9933] hover:text-white hover:underline transition-colors duration-200 flex items-center gap-2 text-sm font-bold uppercase cursor-pointer"
+                >
+                  <Lock className="w-3.5 h-3.5" />
+                  {lang === 'hi' ? 'निविदा व एडमिन पोर्टल' : 'Tender & Admin Portal'}
+                </button>
+              </li>
             </ul>
           </div>
 
@@ -85,9 +94,19 @@ export default function Footer() {
           <p>
             &copy; {new Date().getFullYear()} Versha Associates. {lang === 'hi' ? 'सर्वाधिकार सुरक्षित' : 'All Rights Reserved'}.
           </p>
-          <p>
-            {lang === 'hi' ? 'लाइसेंस सं:' : 'License No:'} <span className="text-white">GD00001264</span> (UP GOVT)
-          </p>
+          <div className="flex items-center gap-4">
+            <p>
+              {lang === 'hi' ? 'लाइसेंस सं:' : 'License No:'} <span className="text-white">GD00001264</span> (UP GOVT)
+            </p>
+            <span className="text-gray-600">|</span>
+            <button
+              onClick={onOpenAdmin}
+              className="text-gray-400 hover:text-[#FF9933] flex items-center gap-1 cursor-pointer transition-colors"
+            >
+              <Lock className="w-3 h-3 text-[#FF9933]" />
+              <span>Admin Login</span>
+            </button>
+          </div>
         </div>
       </div>
     </footer>
