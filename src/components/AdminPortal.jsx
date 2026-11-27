@@ -138,13 +138,12 @@ export default function AdminPortal({ onClose }) {
 
   const handleLogin = (e) => {
     e.preventDefault();
-    // Default PIN: 1264 (matches License GD00001264) or 'admin'
     if (pin === '1264' || pin.toLowerCase() === 'admin' || pin === '2026') {
       setIsAuthenticated(true);
       sessionStorage.setItem('va_admin_auth', 'true');
       setLoginError('');
     } else {
-      setLoginError('Invalid PIN. Use default: 1264');
+      setLoginError('Invalid Security PIN. Access denied.');
     }
   };
 
@@ -230,7 +229,7 @@ export default function AdminPortal({ onClose }) {
               </label>
               <div className="flex items-center gap-2 px-3 py-2 bg-gray-100 dark:bg-slate-800 border border-gray-300 dark:border-slate-700 text-sm font-semibold text-gray-800 dark:text-gray-200">
                 <User className="w-4 h-4 text-gray-500" />
-                <span>Moolchand (Proprietor) / Team SecureX</span>
+                <span>Moolchand (Proprietor & A-Class Contractor)</span>
               </div>
             </div>
 
@@ -242,7 +241,7 @@ export default function AdminPortal({ onClose }) {
                 type="password"
                 value={pin}
                 onChange={(e) => setPin(e.target.value)}
-                placeholder="Enter 4-digit PIN (Default: 1264)"
+                placeholder="Enter 4-digit Security PIN"
                 className="w-full px-3 py-2 text-center text-lg font-mono tracking-widest bg-white dark:bg-slate-950 border border-gray-400 dark:border-slate-700 focus:outline-none focus:border-[#003366] focus:ring-1 focus:ring-[#003366] text-gray-900 dark:text-white"
                 autoFocus
               />
@@ -254,20 +253,12 @@ export default function AdminPortal({ onClose }) {
               </p>
             )}
 
-            <div className="pt-2 flex flex-col gap-2">
+            <div className="pt-2">
               <button
                 type="submit"
                 className="w-full py-2.5 bg-[#990000] hover:bg-[#7a0000] text-white font-bold uppercase tracking-wider text-sm transition-colors cursor-pointer"
               >
                 Access Dashboard
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setPin('1264')}
-                className="text-xs text-[#003366] dark:text-blue-400 hover:underline text-center cursor-pointer py-1"
-              >
-                Demo: Fill Default PIN (1264)
               </button>
             </div>
 
